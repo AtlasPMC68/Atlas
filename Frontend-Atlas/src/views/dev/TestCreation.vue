@@ -41,8 +41,8 @@
                georeferencing is being changed. Declared here rather than
                inferred from a missing zones file, so a regression test whose
                drawing goes missing fails loudly instead of demoting itself. -->
-          <div class="form-control">
-            <label class="label">
+          <div class="flex flex-col gap-1.5">
+            <label class="label justify-start p-0">
               <span class="label-text">Type de test</span>
             </label>
             <div class="join">
@@ -143,8 +143,11 @@ async function createTest() {
       body: formData,
     });
 
-    if (res.status === 401 || res.status === 403) {
-      throw new Error(`Accès refusé (${res.status}) — vérifiez que vous êtes bien connecté.`);
+    if (res.status === 401) {
+      throw new Error("Session expirée ou non authentifié (401) — veuillez vous reconnecter.");
+    }
+    if (res.status === 403) {
+      throw new Error("Accès refusé (403) — le rôle administrateur (admin) est requis pour créer un test.");
     }
 
     if (!res.ok) {
